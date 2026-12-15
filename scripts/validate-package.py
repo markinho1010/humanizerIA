@@ -92,6 +92,10 @@ if (ROOT / ".git").exists() or (ROOT / "skills").exists():
         or cli_skill.read_bytes() != SKILL_PATH.read_bytes()
     ):
         raise SystemExit("Refresh the GitHub CLI copy: cp SKILL.md skills/humanizer/SKILL.md")
+# Portuguese adaptation kept alongside the original.
+pt_skill = ROOT / "skills" / "humanizar-texto" / "SKILL.md"
+if pt_skill.is_file():
+    expected.add(pt_skill)
 if SKILL_PATH.is_symlink() or set(ROOT.rglob("SKILL.md")) != expected:
     raise SystemExit("Keep only the root SKILL.md and its GitHub CLI copy")
 if PLUGIN.get("skills") != ["./"]:
